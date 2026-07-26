@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import StepCard from '../components/StepCard.astro';
+import { withBase } from '../lib/url';
+import { STEPS, BOARD } from '../data/steps';
+
+const path = '/run/';
+---
+
+<Base title="The ten steps" path={path}>
+  <p class="eyebrow">Run the plan · Board {BOARD}</p>
+  <h1>The ten-step run path</h1>
+  <p class="page__lede">
+    Work top to bottom. Each step states where you start, the one next action, the result to
+    expect, and the stop condition, with a link to the recovery owner if that stop fires. Every
+    board-scoped command already names the isolated board and the <code>hypothium</code> assignee.
+  </p>
+
+  <div class="callout callout--blocked">
+    <strong>Step 2 is blocked now.</strong> The 2026-07-26 readback reports an update target 176
+    commits ahead and a stale gateway service. Resolve that in a separately approved maintenance
+    task before any board work. See <a href={withBase('/troubleshooting/')}>troubleshooting</a>.
+  </div>
+
+  <div class="progress" role="group" aria-label="Step progress">
+    <span class="progress__count" data-progress-count>0 / 10 steps done</span>
+    <span class="progress__track" aria-hidden="true"><span class="progress__fill" data-progress-fill></span></span>
+    <button type="button" class="progress-reset" data-progress-reset>Reset</button>
+  </div>
+  <p class="step__label">
+    Progress is saved on this device only, with no account. It is a convenience; every instruction
+    stays fully visible whether or not JavaScript runs.
+  </p>
+
+  <div class="stack" style="margin-top:var(--space-6)">
+    {STEPS.map((step) => <StepCard step={step} />)}
+  </div>
+</Base>

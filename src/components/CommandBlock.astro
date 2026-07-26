@@ -1,0 +1,27 @@
+---
+/**
+ * A shell command shown as fully selectable text with a copy control.
+ * The command is real DOM text, so it is readable and copyable even with
+ * JavaScript disabled; the button only adds one-tap convenience.
+ */
+interface Props {
+  command: string;
+  id: string;
+  note?: string | undefined;
+}
+
+const { command, id, note } = Astro.props;
+---
+
+<div class="hx-code">
+  <pre class="hx-code__text" id={id}><code>{command}</code></pre>
+  <button
+    type="button"
+    class="hx-code__copy"
+    data-copy-target={id}
+    aria-label={`Copy command: ${command}`}
+  >
+    Copy
+  </button>
+</div>
+{note && <p class="step__label" style="margin-top:var(--space-1)">{note}</p>}

@@ -1,0 +1,36 @@
+---
+/**
+ * An accessible data table. It never reflows into cards; it scrolls sideways
+ * inside a focusable, labelled region so column alignment survives on a phone.
+ * Cells accept HTML via set:html so inline `code` and emphasis render.
+ */
+interface Props {
+  caption: string;
+  columns: readonly string[];
+  rows: readonly (readonly string[])[];
+  /** Optional per-column extra class, e.g. numeric alignment. */
+  colClass?: readonly (string | undefined)[];
+}
+
+const { caption, columns, rows, colClass = [] } = Astro.props;
+---
+
+<div class="hx-table-scroll" role="region" aria-label={caption} tabindex="0">
+  <table class="hx-table">
+    <caption class="visually-hidden">{caption}</caption>
+    <thead>
+      <tr>{columns.map((c) => <th scope="col">{c}</th>)}</tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            {row.map((cell, i) => (
+              <td class={colClass[i]} set:html={cell} />
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

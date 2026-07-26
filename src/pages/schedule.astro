@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import DataTable from '../components/DataTable.astro';
+import { inline } from '../lib/inline';
+import { SCHEDULE } from '../data/schedule';
+
+const path = '/schedule/';
+const rows = SCHEDULE.map((r) => [inline(r.time), inline(r.operation), inline(r.exit)]);
+---
+
+<Base title="Day schedule" path={path}>
+  <p class="eyebrow">Run the plan</p>
+  <h1>Zero-day schedule and gates</h1>
+  <p class="page__lede">
+    One founder day, from <code>T+0:00</code> to <code>T+9:00</code>, in eight gated windows. Stop
+    rules outrank the clock: a window advances only when it meets its exit condition, never just
+    because its time elapsed.
+  </p>
+
+  <DataTable
+    caption="Zero-day schedule: time window, board operation, and exit condition"
+    columns={['Time', 'Board operation', 'Exit condition']}
+    rows={rows}
+  />
+</Base>

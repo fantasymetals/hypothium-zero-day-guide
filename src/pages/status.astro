@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import DataTable from '../components/DataTable.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { inline } from '../lib/inline';
+import { BLOCK_KINDS, CARD_STATES, ADMISSION_STATES } from '../data/statuses';
+
+const path = '/status/';
+const blockRows = BLOCK_KINDS.map((b) => [
+  `<code>${b.kind}</code>`,
+  inline(b.meaning),
+  b.goalCardAllowed ? 'Yes' : 'No',
+]);
+const stateRows = CARD_STATES.map((s) => [`<code>${s.state}</code>`, inline(s.meaning)]);
+const admitRows = ADMISSION_STATES.map((s) => [`<code>${s.state}</code>`, inline(s.meaning)]);
+---
+
+<Base title="Status meanings" path={path}>
+  <p class="eyebrow">Run the plan</p>
+  <h1>Status meanings</h1>
+  <p class="page__lede">
+    What each block kind, card state, and admission outcome actually means, and, crucially, what
+    each one does <em>not</em> prove.
+  </p>
+
+  <section class="stack" aria-labelledby="block-heading">
+    <h2 id="block-heading">Block kinds</h2>
+    <p>
+      One-shot cards may use all four kinds. Goal cards may block only on
+      <StatusBadge label="dependency" tone="accent" /> and
+      <StatusBadge label="needs_input" tone="accent" />; every other outcome goes to completion
+      judging instead of becoming a block.
+    </p>
+    <DataTable
+      caption="Block kinds and whether goal cards may use them"
+      columns={['Kind', 'Meaning', 'Goal card?']}
+      rows={blockRows}
+    />
+  </section>
+
+  <section class="stack" aria-labelledby="state-heading">
+    <h2 id="state-heading">Card states</h2>
+    <DataTable caption="Card states and what they mean" columns={['State', 'Meaning']} rows={stateRows} />
+    <div class="callout callout--proof">
+      <code>done</code> means a card's bounded work ended. It does not mean the business verdict
+      passed. Only final integration may report whole-plan status.
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="admit-heading">
+    <h2 id="admit-heading">Admission outcomes</h2>
+    <DataTable caption="Candidate admission outcomes" columns={['State', 'Meaning']} rows={admitRows} />
+  </section>
+</Base>

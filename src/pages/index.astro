@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { inline } from '../lib/inline';
+import { withBase } from '../lib/url';
+import { DONE_DEFINITIONS, PROOF_SEPARATION } from '../data/proof';
+import { SITE } from '../data/site';
+
+const path = '/';
+---
+
+<Base title="What done means" path={path}>
+  <p class="eyebrow">{SITE.planId} · {SITE.planDate} · Profile {SITE.profile}</p>
+  <h1>Run the Hypothium zero-day revenue plan</h1>
+  <p class="page__lede">
+    One solo US founder, one founder day, one isolated Kanban board. This guide tells you the
+    next action, the result to expect, and when to stop. The plan and its JSON contracts stay
+    authoritative. If they disagree with this guide, stop, follow the stricter rule, and fix the
+    mismatch before continuing.
+  </p>
+
+  <div class="callout callout--blocked">
+    <strong>Current state: don't start.</strong> Hermes update drift and a stale gateway service
+    must be resolved first. See <a href={withBase('/run/')}>step 2</a> and the
+    <a href={withBase('/troubleshooting/')}>troubleshooting matrix</a>.
+  </div>
+
+  <section class="stack" aria-labelledby="done-heading">
+    <h2 id="done-heading">Three separate results</h2>
+    <p set:html={inline(PROOF_SEPARATION)} />
+    <div class="card-grid card-grid--2">
+      {
+        DONE_DEFINITIONS.map((d) => (
+          <article class="hx-card">
+            <div class="hx-card__head">
+              <h3 class="hx-card__title">{d.label}</h3>
+              <span class="hx-card__aside">{d.id}</span>
+            </div>
+            <div class="hx-card__body">
+              <p set:html={inline(d.detail)} />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="next-heading">
+    <h2 id="next-heading">Where to go next</h2>
+    <ul class="stack--tight">
+      <li><a href={withBase('/prerequisites/')}>Before you begin</a>: the six items you need in hand.</li>
+      <li><a href={withBase('/run/')}>The ten steps</a>: the full run path with commands and stop rules.</li>
+      <li><a href={withBase('/schedule/')}>Day schedule</a>: the eight timeboxed windows and their gates.</li>
+      <li><a href={withBase('/status/')}>Status meanings</a>: block kinds, card states, and admission.</li>
+      <li><a href={withBase('/troubleshooting/')}>Troubleshooting</a>: the if/then stop-condition matrix.</li>
+      <li><a href={withBase('/acceptance/')}>Acceptance test</a>: the cold walkthrough and its honest verdict.</li>
+    </ul>
+    <p>
+      <StatusBadge label="Guide ease: insufficient evidence" tone="warning" dot />
+      No target operator has completed a cold walkthrough yet. That verdict is about guide use, not demand.
+    </p>
+  </section>
+</Base>

@@ -1,0 +1,37 @@
+---
+/**
+ * The site navigation. Rendered once, shown as a persistent left rail on
+ * desktop and inside the mobile drawer. Every destination is a real href;
+ * exactly one item is marked aria-current based on an exact path match.
+ */
+import { NAV } from '../data/site';
+import { withBase, isCurrent } from '../lib/url';
+
+interface Props {
+  current: string;
+}
+
+const { current } = Astro.props;
+---
+
+<nav class="sidebar__nav hx-nav" aria-label="Operator guide sections">
+  {
+    NAV.map((section) => (
+      <div class="nav-group">
+        <p class="nav-section">{section.heading}</p>
+        {section.items.map((item) => {
+          const active = isCurrent(item.href, current);
+          return (
+            <a
+              class="nav-item"
+              href={withBase(item.href)}
+              aria-current={active ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+      </div>
+    ))
+  }
+</nav>

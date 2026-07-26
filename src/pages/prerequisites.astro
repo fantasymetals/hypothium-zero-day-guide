@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { inline } from '../lib/inline';
+import { PREREQUISITES } from '../data/prerequisites';
+import { FAIL_CLOSED } from '../data/statuses';
+
+const path = '/prerequisites/';
+---
+
+<Base title="Before you begin" path={path}>
+  <p class="eyebrow">Prerequisites</p>
+  <h1>Before you begin</h1>
+  <p class="page__lede">
+    You need all six items below before the run path starts. This is a gate, not a suggestion
+    list: a missing item is a stop condition, not a note to circle back to.
+  </p>
+
+  <section class="stack" aria-labelledby="need-heading">
+    <h2 id="need-heading">The six required items</h2>
+    <ol class="stack--tight">
+      {PREREQUISITES.map((item) => <li set:html={inline(item.text)} />)}
+    </ol>
+  </section>
+
+  <section class="stack" aria-labelledby="failclosed-heading">
+    <h2 id="failclosed-heading">Rules that fail closed</h2>
+    <p>These hold regardless of the clock. None of them is waived by being behind schedule.</p>
+    <ul class="stack--tight">
+      {FAIL_CLOSED.map((rule) => <li set:html={inline(rule)} />)}
+    </ul>
+  </section>
+</Base>

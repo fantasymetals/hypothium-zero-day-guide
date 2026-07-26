@@ -1,0 +1,92 @@
+/* Hypothium operator guide: component chrome.
+   Class-based states, every value resolves to a token. Derived from the
+   bundle's hx-* components (btn, badge, dot, card, table, nav, field). */
+
+/* ── Button ───────────────────────────────────────────────────────────── */
+.hx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  border: 1px solid transparent; border-radius: var(--radius-chrome);
+  font-family: var(--font-chrome); text-transform: uppercase;
+  letter-spacing: var(--tracking-chrome); font-size: var(--text-xs); line-height: 1;
+  white-space: nowrap; cursor: pointer; transition: var(--transition-colors);
+  background: transparent; padding: var(--space-2-5) var(--space-4);
+}
+.hx-btn--outline { border-color: var(--border); color: var(--text-primary); }
+.hx-btn--outline:hover:not([disabled]) { border-color: var(--border-strong); background: var(--surface-hover-wash); }
+.hx-btn--solid { background: var(--accent-solid); color: var(--accent-solid-text); border-color: var(--accent-solid); }
+.hx-btn--solid:hover:not([disabled]) { opacity: 0.9; }
+.hx-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.hx-btn__icon { display: inline-flex; width: 14px; height: 14px; flex: 0 0 auto; }
+
+/* ── Badge + status dot ───────────────────────────────────────────────── */
+.hx-badge {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  border: 1px solid var(--border); border-radius: var(--radius-chrome);
+  padding: 1px var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs);
+  line-height: 1.5; letter-spacing: 0.02em; color: var(--text-secondary); white-space: nowrap;
+}
+.hx-badge--accent { color: var(--midground-base); border-color: var(--border-strong); }
+.hx-badge--success { color: var(--success); border-color: color-mix(in srgb, var(--success) 40%, transparent); }
+.hx-badge--warning { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 40%, transparent); }
+.hx-badge--danger { color: var(--destructive); border-color: color-mix(in srgb, var(--destructive) 45%, transparent); }
+.hx-dot { display: inline-block; width: 6px; height: 6px; border-radius: var(--radius-full); flex: 0 0 auto; }
+.hx-dot--success { background: var(--success); }
+.hx-dot--warning { background: var(--warning); animation: hx-pulse 1.6s ease-in-out infinite; }
+.hx-dot--danger { background: var(--destructive); }
+.hx-dot--muted { background: var(--text-tertiary); }
+
+/* ── Card ─────────────────────────────────────────────────────────────── */
+.hx-card { border: var(--border-hairline); border-radius: var(--radius-chrome); background: var(--surface-card); }
+.hx-card__head {
+  display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;
+  padding: var(--space-3); border-bottom: var(--border-hairline-faint);
+}
+.hx-card__title {
+  display: flex; align-items: center; gap: var(--space-2); margin: 0;
+  font-family: var(--font-chrome); text-transform: uppercase;
+  letter-spacing: var(--tracking-nav); font-size: var(--text-base); color: var(--midground-base);
+}
+.hx-card__aside { margin-left: auto; font-size: var(--text-xs); color: var(--text-tertiary); font-family: var(--font-mono); }
+.hx-card__body { padding: var(--space-4); color: var(--text-secondary); font-size: var(--text-sm); }
+@media (min-width: 640px) { .hx-card__head { flex-wrap: nowrap; padding: var(--space-4); } }
+
+/* ── Table ────────────────────────────────────────────────────────────── */
+.hx-table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.hx-table-scroll:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.hx-table { width: 100%; min-width: 32rem; border-collapse: collapse; font-family: var(--font-body); font-size: var(--text-sm); }
+.hx-table caption { text-align: left; padding: var(--space-2) var(--space-3); color: var(--text-tertiary); font-size: var(--text-xs); }
+.hx-table th {
+  text-align: left; font-family: var(--font-chrome); text-transform: uppercase;
+  letter-spacing: var(--tracking-nav); font-size: var(--text-xs); font-weight: 400;
+  color: var(--text-tertiary); padding: var(--space-3); border-bottom: var(--border-hairline); white-space: nowrap;
+}
+.hx-table td { padding: var(--space-3); border-bottom: var(--border-hairline-faint); color: var(--text-secondary); vertical-align: top; }
+.hx-table tbody tr:hover { background: var(--surface-hover-wash); }
+.hx-table__num { font-variant-numeric: tabular-nums; color: var(--text-tertiary); font-family: var(--font-mono); white-space: nowrap; }
+
+/* ── Field / copy control ─────────────────────────────────────────────── */
+.hx-code {
+  display: flex; align-items: stretch; gap: 0; border: var(--border-hairline);
+  border-radius: var(--radius-chrome); background: var(--surface-secondary); overflow: hidden;
+}
+.hx-code__text {
+  flex: 1; min-width: 0; margin: 0; padding: var(--space-2-5) var(--space-3);
+  font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-primary);
+  overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch;
+}
+.hx-code__copy {
+  flex: 0 0 auto; border: 0; border-left: var(--border-hairline); background: transparent;
+  color: var(--text-secondary); font-family: var(--font-chrome); text-transform: uppercase;
+  letter-spacing: var(--tracking-chrome); font-size: var(--text-xs); padding: 0 var(--space-3);
+  cursor: pointer; transition: var(--transition-colors); min-width: var(--touch-target);
+}
+.hx-code__copy:hover { color: var(--midground-base); background: var(--surface-hover-wash); }
+.hx-code__copy:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.hx-code__copy[data-copied="true"] { color: var(--success); }
+
+/* ── Grain: CSS-generated, subtle, decorative only ────────────────────── */
+.grain { position: relative; }
+.grain::after {
+  content: ""; position: absolute; inset: 0; opacity: var(--grain-opacity);
+  pointer-events: none; background: repeating-conic-gradient(currentColor 0% 25%, #0000 0% 50%) 0 0 / 3px 3px;
+}

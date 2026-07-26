@@ -1,0 +1,25 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs and caches
+*.log
+npm-debug.log*
+.npm/
+.cache/
+.hermes/
+
+# environment and secrets, never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/

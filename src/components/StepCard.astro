@@ -1,0 +1,78 @@
+---
+/**
+ * One run-path step. Everything critical (the action, expected result and
+ * stop condition) is visible without interaction. `details` are rendered
+ * `open` so no instruction hides behind a toggle; they collapse only as a
+ * convenience once JS or the user closes them. Progress is a real checkbox,
+ * persisted client-side with no account.
+ */
+import type { Step } from '../data/types';
+import { inline } from '../lib/inline';
+import { withBase } from '../lib/url';
+import CommandBlock from './CommandBlock.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  step: Step;
+}
+
+const { step } = Astro.props;
+const checkId = `done-step-${step.id}`;
+---
+
+<section class="step hx-card" id={`step-${step.id}`} aria-labelledby={`step-${step.id}-title`}>
+  <div class="hx-card__head">
+    <span class="step__num" aria-hidden="true">{step.id}</span>
+    <h2 class="hx-card__title" id={`step-${step.id}-title`}>{step.title}</h2>
+    {step.blocked && <StatusBadge label="Blocked now" tone="danger" dot />}
+    <span class="hx-card__aside">Step {step.id} of 10</span>
+  </div>
+  <div class="hx-card__body step__grid">
+    <div class="step__field">
+      <span class="step__label">Start state</span>
+      <p set:html={inline(step.startState)} />
+    </div>
+    <div class="step__field">
+      <span class="step__label">Next action</span>
+      <p set:html={inline(step.action)} />
+    </div>
+
+    {
+      step.substeps && (
+        <div class="step__field">
+          <span class="step__label">In order</span>
+          <ul>{step.substeps.map((s) => <li set:html={inline(s)} />)}</ul>
+        </div>
+      )
+    }
+
+    {
+      step.commands.length > 0 && (
+        <div class="step__field">
+          <span class="step__label">Commands</span>
+          {step.commands.map((c, i) => (
+            <CommandBlock command={c.command} id={`cmd-${step.id}-${i}`} note={c.note} />
+          ))}
+        </div>
+      )
+    }
+
+    <details open>
+      <summary>Expected result</summary>
+      <ul>{step.expect.map((e) => <li set:html={inline(e)} />)}</ul>
+    </details>
+    <details open>
+      <summary>Stop if</summary>
+      <ul>{step.stopIf.map((s) => <li set:html={inline(s)} />)}</ul>
+    </details>
+
+    <p class="step__label">
+      Recovery: <a href={withBase(step.recovery.href)}>{step.recovery.label}</a>
+    </p>
+
+    <div class="step__progress">
+      <input type="checkbox" id={checkId} data-step={step.id} />
+      <label for={checkId}>Mark step {step.id} done on this device</label>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+import Favicon from './Favicon.astro';
+import Nav from './Nav.astro';
+import { SITE } from '../data/site';
+import { withBase } from '../lib/url';
+
+interface Props {
+  current: string;
+}
+const { current } = Astro.props;
+---
+
+<div class="sidebar">
+  <a class="sidebar__brand" href={withBase('/')} aria-label={`${SITE.shortTitle}, home`}>
+    <Favicon />
+    <span class="sidebar__wordmark">Hypothium</span>
+  </a>
+  <Nav current={current} />
+</div>

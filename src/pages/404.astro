@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/url';
+import { NAV_ITEMS } from '../data/site';
+
+const path = '/404/';
+---
+
+<Base title="Page not found" description="That page does not exist in the operator guide." path={path}>
+  <p class="eyebrow">Error 404</p>
+  <h1>That page isn't part of the guide</h1>
+  <p class="page__lede">
+    The address you followed doesn't match any page here. Nothing is broken on your end. Pick a
+    section below to get back to the run path.
+  </p>
+  <nav aria-label="All guide pages">
+    <ul class="stack--tight">
+      <li><a href={withBase('/')}>What done means (home)</a></li>
+      {NAV_ITEMS.map((item) => <li><a href={withBase(item.href)}>{item.label}</a></li>)}
+    </ul>
+  </nav>
+</Base>

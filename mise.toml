@@ -1,0 +1,54 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Local CI for the Hypothium zero-day operator guide.
+#
+# No [tools] section is pinned on purpose: this repository is built in a
+# network-restricted environment where only registry.npmjs.org is reachable,
+# so mise must not try to download a managed runtime. The required runtime is
+# declared in package.json "engines" (node >= 22.12.0) and enforced by the
+# `engines` task below. CI pins the same version via actions/setup-node.
+
+[env]
+# Astro and Vitest both key cache behaviour off NODE_ENV; keep it explicit.
+NODE_ENV = "development"
+
+[tasks.engines]
+description = "Fail early if the local Node.js is older than package.json engines"
+run = "node scripts/check-engines.mjs"
+
+[tasks.install]
+description = "Reproducible dependency install from package-lock.json"
+run = "npm ci"
+
+[tasks.test]
+description = "Unit, content-contract and accessibility tests"
+run = "npx vitest run"
+
+[tasks.check]
+description = "Astro content, template and TypeScript diagnostics"
+run = "npx astro check"
+
+[tasks.build]
+description = "Production static build into dist/"
+run = "npx astro build"
+
+[tasks.verify]
+description = "Post-build checks: links, expected content, size and source limits"
+run = [
+  "node scripts/verify-dist.mjs",
+  "node scripts/verify-limits.mjs",
+  "node scripts/scan-secrets.mjs",
+]
+
+[tasks.ci]
+description = "Full local CI: the exact sequence GitHub Actions runs"
+depends = ["engines"]
+run = [
+  "node scripts/check-action-pins.mjs",
+  "node scripts/voice-check.mjs",
+  "npx vitest run",
+  "npx astro check",
+  "npx astro build",
+  "node scripts/verify-dist.mjs",
+  "node scripts/verify-limits.mjs",
+  "node scripts/scan-secrets.mjs",
+]

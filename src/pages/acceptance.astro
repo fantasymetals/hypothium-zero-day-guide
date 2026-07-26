@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import DataTable from '../components/DataTable.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { inline } from '../lib/inline';
+import { ACCEPTANCE, WALKTHROUGH, DESIGN_EVIDENCE } from '../data/acceptance';
+import { MEASUREMENT } from '../data/proof';
+import { PLAN_PASS_GATES, PLAN_PASS_REQUIREMENTS, PLAN_PASS_SUMMARY } from '../data/plan-pass';
+
+const path = '/acceptance/';
+const evidenceRows = DESIGN_EVIDENCE.map((e) => [e.source, inline(e.finding), inline(e.limit)]);
+const gateRows = PLAN_PASS_GATES.map((g) => [`<code>${g.code}</code>`, g.name, inline(g.proves)]);
+---
+
+<Base title="Acceptance test" path={path}>
+  <p class="eyebrow">When it stops</p>
+  <h1>Acceptance and the cold walkthrough</h1>
+  <p class="page__lede">
+    Two different acceptances live here: the plan package's acceptance criteria, and the cold
+    human walkthrough that tests whether <em>this guide</em> is usable. They measure different
+    things and neither one proves demand.
+  </p>
+
+  <section class="stack" aria-labelledby="accept-heading">
+    <h2 id="accept-heading">Plan package acceptance</h2>
+    <p>The plan is accepted for execution only when all of these hold:</p>
+    <ul class="stack--tight">
+      {ACCEPTANCE.map((a) => <li set:html={inline(a)} />)}
+    </ul>
+  </section>
+
+  <section class="stack" aria-labelledby="planpass-heading">
+    <h2 id="planpass-heading">Plan PASS and the five gates</h2>
+    <p set:html={inline(PLAN_PASS_SUMMARY)}></p>
+    <DataTable
+      caption="The five named category gates every admitted candidate must pass"
+      columns={['Gate', 'Name', 'What it proves']}
+      rows={gateRows}
+    />
+    <h3>Plan PASS requires</h3>
+    <ul class="stack--tight">
+      {PLAN_PASS_REQUIREMENTS.map((r) => <li set:html={inline(r)} />)}
+    </ul>
+  </section>
+
+  <section class="stack" aria-labelledby="walk-heading">
+    <h2 id="walk-heading">Cold human walkthrough</h2>
+    <p>
+      <StatusBadge label={`Verdict: ${WALKTHROUGH.verdict}`} tone="warning" dot />
+    </p>
+    <p set:html={inline(WALKTHROUGH.scope)}></p>
+    <p><strong>Target behavior:</strong> <span set:html={inline(WALKTHROUGH.target)} /></p>
+
+    <h3>Set up the test</h3>
+    <ol class="stack--tight">{WALKTHROUGH.setup.map((s) => <li set:html={inline(s)} />)}</ol>
+
+    <h3>Ask the operator, at each step</h3>
+    <ol class="stack--tight">{WALKTHROUGH.questions.map((q) => <li set:html={inline(q)} />)}</ol>
+
+    <h3>It passes only when</h3>
+    <ul class="stack--tight">{WALKTHROUGH.passes.map((p) => <li set:html={inline(p)} />)}</ul>
+    <div class="callout" set:html={inline(WALKTHROUGH.limit)}></div>
+  </section>
+
+  <section class="stack" aria-labelledby="measure-heading">
+    <h2 id="measure-heading">Measurement rules</h2>
+    <ul class="stack--tight">{MEASUREMENT.map((m) => <li set:html={inline(m)} />)}</ul>
+  </section>
+
+  <section class="stack" aria-labelledby="evidence-heading">
+    <h2 id="evidence-heading">Evidence behind the guide design</h2>
+    <DataTable
+      caption="Design evidence, its finding, and its limit"
+      columns={['Source', 'Finding used here', 'Limit']}
+      rows={evidenceRows}
+    />
+  </section>
+</Base>

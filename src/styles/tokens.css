@@ -1,0 +1,107 @@
+/* Hypothium operator guide: design tokens.
+   Derived faithfully from the Hermes Agent design bundle. The three LENS
+   seeds are the bundle's "rose" theme, which is exactly the palette the
+   task requires: page #1a0f15, accent/text #ffd4e1. Technical ink #170d02
+   is the bundle's foreground seed, used as text on the accent surface.
+   Fonts fall back to system / Georgia / monospace, no licensed webfont is
+   embedded. Everything downstream is a mix of midground into background. */
+
+:root {
+  /* ── LENS seeds (bundle "rose") ─────────────────────────────────────── */
+  --background-base: #1a0f15; /* page, sidebar, header */
+  --midground-base: #ffd4e1;  /* primary text + accent */
+  --technical-ink: #170d02;   /* text on the accent surface */
+
+  /* ── Surfaces: midground mixed into background ──────────────────────── */
+  --surface-page: var(--background-base);
+  --surface-card: color-mix(in srgb, var(--midground-base) 4%, var(--background-base));
+  --surface-secondary: color-mix(in srgb, var(--midground-base) 6%, var(--background-base));
+  --surface-muted: color-mix(in srgb, var(--midground-base) 8%, var(--background-base));
+  --surface-accent: color-mix(in srgb, var(--midground-base) 10%, var(--background-base));
+  --surface-hover-wash: color-mix(in srgb, var(--midground-base) 5%, transparent);
+
+  /* ── Text: alpha steps of midground, floor 0.65 ─────────────────────── */
+  --text-primary: color-mix(in srgb, var(--midground-base) 100%, transparent);
+  --text-secondary: color-mix(in srgb, var(--midground-base) 82%, transparent);
+  --text-tertiary: color-mix(in srgb, var(--midground-base) 66%, transparent);
+  --text-disabled: color-mix(in srgb, var(--midground-base) 40%, transparent);
+  --text-on-accent: var(--technical-ink);
+
+  /* ── Lines: always a midground alpha, never a solid ─────────────────── */
+  --border: color-mix(in srgb, var(--midground-base) 15%, transparent);
+  --border-strong: color-mix(in srgb, var(--midground-base) 30%, transparent);
+  --border-faint: color-mix(in srgb, var(--midground-base) 10%, transparent);
+  --input-border: color-mix(in srgb, var(--midground-base) 15%, transparent);
+  --ring: color-mix(in srgb, var(--midground-base) 100%, transparent);
+
+  /* ── Semantic status ────────────────────────────────────────────────── */
+  --success: #4ade80;
+  --warning: #ffbd38;
+  --destructive: #fb2c36;
+  --accent-solid: var(--midground-base);
+  --accent-solid-text: var(--technical-ink);
+
+  /* ── Type: five families, each with one job ─────────────────────────── */
+  --font-expanded: Georgia, "Times New Roman", serif;         /* page titles */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-chrome: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --base-size: 15px;
+  --line-height: 1.55;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.7rem;
+
+  --tracking-title: 0.08em;
+  --tracking-nav: 0.12em;
+  --tracking-chrome: 0.1em;
+
+  /* ── Spacing: 0.25rem base against a 15px root ──────────────────────── */
+  --space-unit: 0.25rem;
+  --space-0-5: calc(var(--space-unit) * 0.5);
+  --space-1: var(--space-unit);
+  --space-1-5: calc(var(--space-unit) * 1.5);
+  --space-2: calc(var(--space-unit) * 2);
+  --space-2-5: calc(var(--space-unit) * 2.5);
+  --space-3: calc(var(--space-unit) * 3);
+  --space-4: calc(var(--space-unit) * 4);
+  --space-5: calc(var(--space-unit) * 5);
+  --space-6: calc(var(--space-unit) * 6);
+  --space-8: calc(var(--space-unit) * 8);
+  --space-10: calc(var(--space-unit) * 10);
+  --space-12: calc(var(--space-unit) * 12);
+  --space-16: calc(var(--space-unit) * 16);
+
+  --sidebar-width: 17rem;
+  --header-height: 3.5rem;
+  --page-pad-x: var(--space-6);
+  --page-pad-x-sm: var(--space-3);
+  --content-max: 54rem;
+  --nav-item-pad: var(--space-2-5) var(--space-5);
+
+  /* ── Radii, borders, motion: hairline-and-square ────────────────────── */
+  --radius-chrome: 0;
+  --radius-full: 9999px;
+  --border-hairline: 1px solid var(--border);
+  --border-hairline-faint: 1px solid var(--border-faint);
+  --shadow-overlay: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.5);
+  --scrim: rgba(0, 0, 0, 0.7);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --ease-standard: cubic-bezier(0.23, 1, 0.32, 1);
+  --transition-colors: color var(--dur-base), background-color var(--dur-base),
+    border-color var(--dur-base), opacity var(--dur-base);
+  --hover-opacity: 0.05;
+  --active-rail-width: 2px;
+  --focus-ring: 0 0 0 2px var(--surface-page), 0 0 0 3px var(--ring);
+  --grain-opacity: 0.05;
+  --touch-target: 44px;
+  --bp-lg: 1024px;
+}
+
+@keyframes hx-fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes hx-pulse { 0%, 100% { opacity: 1 } 50% { opacity: 0.5 } }

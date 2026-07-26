@@ -1,0 +1,91 @@
+---
+/**
+ * The single page shell: head metadata, skip link, mobile bar + nav drawer,
+ * persistent desktop rail, page header, and the content slot.
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/shell.css';
+import Sidebar from '../components/Sidebar.astro';
+import Favicon from '../components/Favicon.astro';
+import { SITE } from '../data/site';
+import { withBase, canonicalUrl } from '../lib/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  path: string;
+}
+
+const { title, description = SITE.description, path } = Astro.props;
+const site = Astro.site?.toString() ?? 'https://fantasymetals.github.io';
+const canonical = canonicalUrl(path, site);
+const fullTitle = path === '/' ? SITE.title : `${title} · ${SITE.shortTitle}`;
+// Favicon as an inline SVG data URI, a local vector, no binary asset.
+const faviconHref = withBase('/favicon.svg');
+---
+
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#1a0f15" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" href={faviconHref} type="image/svg+xml" />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="mobilebar">
+      <button
+        class="hx-btn hx-btn--outline mobilebar__toggle"
+        type="button"
+        data-drawer-open
+        aria-haspopup="dialog"
+        aria-controls="nav-drawer"
+      >
+        Menu
+      </button>
+      <Favicon />
+      <span class="mobilebar__title">Hypothium</span>
+    </header>
+
+    <dialog class="drawer" id="nav-drawer" aria-label="Site navigation">
+      <button class="drawer__close" type="button" data-drawer-close aria-label="Close navigation">✕</button>
+      <Sidebar current={path} />
+    </dialog>
+
+    <div class="shell">
+      <aside class="sidebar-rail" aria-label="Primary">
+        <Sidebar current={path} />
+      </aside>
+      <div class="main">
+        <div class="pagehead">
+          <p class="pagehead__title">{title}</p>
+          <span class="pagehead__meta">
+            <span class="hx-badge hx-badge--accent">{SITE.planId}</span>
+          </span>
+        </div>
+        <main id="main" class="page" tabindex="-1">
+          <slot />
+        </main>
+      </div>
+    </div>
+
+    <script>
+      import '../scripts/progress.ts';
+    </script>
+  </body>
+</html>

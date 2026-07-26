@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import DataTable from '../components/DataTable.astro';
+import { inline } from '../lib/inline';
+import { withBase } from '../lib/url';
+import { TROUBLESHOOTING, RECOVERY_RULE, MONITORING } from '../data/troubleshooting';
+
+const path = '/troubleshooting/';
+const rows = TROUBLESHOOTING.map((r) => [inline(r.condition), inline(r.action)]);
+---
+
+<Base title="Troubleshooting" path={path}>
+  <p class="eyebrow">When it stops</p>
+  <h1>Find the stop condition</h1>
+  <p class="page__lede">
+    When a stop condition fires, find its row and take the matching action. Load this page before
+    the cold walkthrough too. This file handles branch-only recovery and guide testing. It can't
+    grant approval or weaken the plan.
+  </p>
+
+  <DataTable
+    caption="Stop conditions: if this happens, then do this"
+    columns={['If', 'Then']}
+    rows={rows}
+  />
+
+  <div class="callout" style="margin-top:var(--space-6)" set:html={inline(RECOVERY_RULE)}></div>
+
+  <section class="stack" aria-labelledby="monitor-heading">
+    <h2 id="monitor-heading">While you recover</h2>
+    <ul class="stack--tight">
+      {MONITORING.map((m) => <li set:html={inline(m)} />)}
+    </ul>
+    <p>
+      Back to <a href={withBase('/run/')}>the run path</a>, or check
+      <a href={withBase('/status/')}>status meanings</a> for what a block kind implies.
+    </p>
+  </section>
+</Base>

@@ -1,0 +1,26 @@
+---
+/**
+ * The site mark, drawn from local SVG only, no binary copied from the design
+ * bundle. A square hairline tile with a "Z" cut, echoing the square,
+ * hairline, cream-on-plum look of the Hermes chrome.
+ */
+interface Props {
+  size?: number;
+  decorative?: boolean;
+}
+const { size = 24, decorative = true } = Astro.props;
+---
+
+<svg
+  class="sidebar__mark"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  role={decorative ? undefined : 'img'}
+  aria-hidden={decorative ? 'true' : undefined}
+  aria-label={decorative ? undefined : 'Hypothium'}
+>
+  <rect x="1" y="1" width="22" height="22" stroke="#ffd4e1" stroke-width="1.5"></rect>
+  <path d="M7 7 H17 L7 17 H17" stroke="#ffd4e1" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+</svg>

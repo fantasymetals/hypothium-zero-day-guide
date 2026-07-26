@@ -1,0 +1,22 @@
+---
+/**
+ * A status badge that carries its meaning as text, never colour alone.
+ * The optional dot is decorative and hidden from assistive tech.
+ */
+type Tone = 'accent' | 'success' | 'warning' | 'danger' | 'neutral';
+
+interface Props {
+  label: string;
+  tone?: Tone;
+  dot?: boolean;
+}
+
+const { label, tone = 'neutral', dot = false } = Astro.props;
+const badgeClass = tone === 'neutral' ? 'hx-badge' : `hx-badge hx-badge--${tone}`;
+const dotClass = tone === 'neutral' ? 'hx-dot hx-dot--muted' : `hx-dot hx-dot--${tone}`;
+---
+
+<span class={badgeClass}>
+  {dot && <span class={dotClass} aria-hidden="true"></span>}
+  {label}
+</span>
